@@ -8,6 +8,7 @@ pandas = "==2.2.3"
 geopandas = "*"
 openpyxl = "==3.1.5"
 matplotlib = "*"
+pyarrow = "*"
 
 [dev-packages]
 

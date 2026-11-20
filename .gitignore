@@ -4,6 +4,8 @@ __pycache__/
 *$py.class
 
 log_collection.log
+run-config.json
+export-config.json
 
 # C extensions
 *.so

@@ -1,0 +1,30 @@
+{
+    "BASE_FOLDER": "path/to/folder",
+    "SCENARIO_FOLDER": "",
+    "EXPORT_CSV": true,
+    "EXPORT_CONS_CSV": true,
+    "EXPORT_COPERT": true,
+    "EXPORT_DIAGNOSTICS": true,
+    "EXPORT_ENRICHED_HA": true,
+    "SHOW_PLOT": true,
+    "EXPORT_VEHICLE_LOGIC": "path/to/json",
+    "COPERT_TEMPLATE_PATH": "path/to/xlsx",
+    "COST_ELASTICITY": -0.43,
+    "MILEAGE_CHANGES": {
+        "2025": {
+            "icev": 90000000,
+            "bev": 9000000,
+            "phev": 10000000
+        },
+        "2040": {
+            "icev": 3000000,
+            "bev": 90000000,
+            "phev": 10000000
+        },
+        "2060": {
+            "icev": 2000000,
+            "bev": 100000000,
+            "phev": 900000
+        }
+    }
+}

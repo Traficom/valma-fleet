@@ -1,0 +1,49 @@
+{
+    "SCENARIO_NAME": "SCENARIO_NAME",
+    "POPULATION_SCENARIO": "POPULATION_SCENARIO_NAME",
+    "START_YEAR": 2026,
+    "END_YEAR": 2050,
+    "SNAPSHOT_YEARS": [2025, 2030, 2035],
+    "RESULTS_FOLDER":  "path/to/folder",
+    "ZONEDATAS": {
+        "2021": "path/to/gpkg",
+        "2030": "path/to/gpkg",
+        "2040": "path/to/gpkg",
+        "2050": "path/to/gpkg",
+        "2060": "path/to/gpkg"
+    },
+    "OWNERSHIP_DATAS": {
+        "2021": "path/to/txt",
+        "2030": "path/to/txt",
+        "2040": "path/to/txt",
+        "2050": "path/to/txt",
+        "2060": "path/to/txt"
+    },
+    "LOADED_FLEET_DATA": "path/to/folder",
+    "STORED_FLEET_DATA": "path/to/folder",
+    "FUTURE_FLEET_PATH": "path/to/folder",
+    "OPTIONAL_FLAGS": [],
+    "CAR_COSTS": "path/to/json",
+    "FUEL_COSTS": "path/to/json",
+    "VAT_LEVELS": "path/to/json",
+    "CAR_TAX_LEVELS": "path/to/xlsx",
+    "AV_PROXY": "path/to/json",
+    "MILEAGE_DEVELOPMENT": "path/to/csv",
+    "RESULT_AGGREGATION_LEVEL": "county",
+    "TRUCK_UNIT_COSTS": "path/to/json",
+    "FREIGHT_TYPE_DATA": "path/to/json",
+    "FREIGHT_PARAMETERS": "path/to/json",
+    "EURO_KEY": "path/to/json",
+    "FREIGHT_TONNAGE_FOLDER": "path/to/folder",
+    "GOVERNANCE_COST_FACTOR": 1.15,
+    "PASSENGER_CAR_MAINT_COST_KM": 0.0545,
+    "VEHICLE_WEIBULL_PARAMETERS": {
+        "car": {"lam": 21.986213, "k": 3.450689, "min_level": 0.20}, 
+        "N2": {"lam": 22.281936, "k": 2.378649, "min_level": 0.25},
+        "KAIP": {"lam": 20.428130, "k": 1.979280, "min_level": 0.15},
+        "40t": {"lam": 12.314343, "k": 1.407068, "min_level": 0.10},
+        "64t": {"lam": 11.852775, "k": 1.688092, "min_level": 0.10},
+        "76t": {"lam": 11.211702, "k": 1.747696, "min_level": 0.00} 
+    },
+    "ADDITIONAL_FLEET_PARAMETERS": "path/to/json"
+}
