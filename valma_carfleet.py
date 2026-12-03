@@ -268,7 +268,8 @@ for y in range(year_start, year_end + 1):
         df = future_fleet,
         energy_costs = energy_costs,
         car_pricing = car_pricing,
-        taxfile = config['CAR_TAX_LEVELS'])
+        taxfile = config['CAR_TAX_LEVELS'],
+        PHEV_E_share = config['PHEV_ELECTRIC_SHARE'])
     entering_cars_with_hh_type, new_prices = car_choice(y, car_loc, new_choices, import_deviation, fleet_diff, config['AV_PROXY'])
 
     logger.info(f'Calculated choices for {fleet_diff} new and imported cars.')
@@ -354,7 +355,7 @@ for y in range(year_start, year_end + 1):
     export_fleet_loc['year'] = y
     fleet_locations.append(export_fleet_loc)
 
-    cost_data = calc_avg_cost(cf.copy(), fleet_location, y, agg_level, energy_costs, config['MILEAGE_DEVELOPMENT'], config['PASSENGER_CAR_MAINT_COST_KM'])
+    cost_data = calc_avg_cost(cf.copy(), fleet_location, y, agg_level, energy_costs, config['MILEAGE_DEVELOPMENT'], config['PASSENGER_CAR_MAINT_COST_KM'], config['PHEV_ELECTRIC_SHARE'])
     annual_avg_cost = cost_data.loc[['Whole Finland'], cost_data.columns.str.startswith('cost_avg_')].copy()
     annual_avg_cost['vuosi'] = y
     pricedata.append(annual_avg_cost)

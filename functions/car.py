@@ -743,7 +743,7 @@ def fleet_share_divider(fleet_size):
 
     return n_low_size, n_mid_size, n_high_size, i_low_size, i_mid_size, i_high_size
 
-def prep_new_choices(year, df, energy_costs, car_pricing, taxfile):
+def prep_new_choices(year, df, energy_costs, car_pricing, taxfile, PHEV_E_share = 0.35):
 
     import_deviation = {
         1:	0.162,
@@ -769,7 +769,6 @@ def prep_new_choices(year, df, energy_costs, car_pricing, taxfile):
 
     energy_prices = {c: v.get(year) for c, v in energy_costs.items()}
 
-    PHEV_E_share = 0.35
     corr_E = 1.2
     df['corr_F'] = np.where(df['ConsT'] == 'WLTP', 1.1, 1.3)
 
@@ -829,7 +828,7 @@ def prep_new_choices(year, df, energy_costs, car_pricing, taxfile):
 
     return df, import_deviation
 
-def calc_avg_cost(df, fl, y, aggregate_level, energy_costs, mileage_path, assumed_maintenance_cost):
+def calc_avg_cost(df, fl, y, aggregate_level, energy_costs, mileage_path, assumed_maintenance_cost, PHEV_E_share = 0.35):
     age_conditions = [
         df['age_end_of_year'] <= 4,
         df['age_end_of_year'] <= 10,
@@ -853,7 +852,6 @@ def calc_avg_cost(df, fl, y, aggregate_level, energy_costs, mileage_path, assume
     df.drop(columns=cols_to_remove, inplace=True, errors='ignore')
 
     energy_prices = {c: v.get(y) for c, v in energy_costs.items()}
-    PHEV_E_share = 0.35
     corr_E = 1.2
     df['corr_F'] = np.where(df['ConsT'] == 'WLTP', 1.1, 1.3)
     df['ConsE'] = df['ConsE'].fillna(0)
