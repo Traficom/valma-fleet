@@ -64,22 +64,18 @@ for key, p in freight_folders.items():
 annual_freight = freight_multi_year_scaling(annual_freight_data)
 
 ev_alt_factor = {}
-ev_asc_factor = {}
 ev_range_factor = {}
 
 for a in truck_uc.keys():
 
     alt_ev_data = truck_uc[a]['ev_day_multiplier']
-    asc_ev_data = truck_uc[a]['EV_UTILITY_EFFECT']
     range_ev_data = truck_uc[a]['EV_RANGE']
 
     if alt_ev_data is None:
         ev_alt_factor[a] = None
-        ev_asc_factor[a] = None
         ev_range_factor[a] = None
     else:
         ev_alt_factor[a] = interpolate_all_years(alt_ev_data, END_YEAR)
-        ev_asc_factor[a] = interpolate_all_years(asc_ev_data, END_YEAR)
         ev_range_factor[a] = interpolate_all_years(range_ev_data, END_YEAR)
 
 alts = []
@@ -202,7 +198,6 @@ for y in range(START_YEAR, END_YEAR + 1):
         df['time'] = 0.7583413 * df['distance'] + 5.5053582
 
         df['ev_factor'] = np.where(df['isElectric'], df['vehicle'].map(lambda v: ev_alt_factor[v][y]), 1.0)
-        df['ev_asc_effect'] = np.where(df['isElectric'], df['vehicle'].map(lambda v: ev_asc_factor[v][y]), 0.0)
         df['ev_max_range'] = np.where(df['isElectric'], df['vehicle'].map(lambda v: ev_range_factor[v][y]), 1000.0)
 
 
@@ -213,13 +208,12 @@ for y in range(START_YEAR, END_YEAR + 1):
         df['avg_tonnage'] = df['distance'].astype(str).map(avg_t_dist)
         df['avg_tonnage_in_vehicle'] = df['vehicle'].map(avg_t_veh)
 
-        cols_to_add = ['diesel_cons', 'elec_cons', 'hour_cost', 'day_cost', 'day_cost_multiplier', 'EV_UTILITY',
+        cols_to_add = ['diesel_cons', 'elec_cons', 'hour_cost', 'day_cost', 'day_cost_multiplier', 
                        'EV_capacity_ratio', 'repair_part_maintenance', 'load_time', 'cardays', 'hours_per_year', 'mileage_per_year']
         for col in cols_to_add:
             df[col] = df['vehicle'].map(lambda v: truck_uc.get(v, {}).get(col))
 
         df['EV_capacity_ratio'] = df['EV_capacity_ratio'].fillna(1.0)
-        df['EV_UTILITY'] = df['EV_UTILITY'].fillna(0.0)
         funding_fixed_cost = (df['day_cost'] * df['day_cost_multiplier']) / (df['hours_per_year'] / df['cardays'])
         total_hour_cost = (df['hour_cost'] + funding_fixed_cost * df['ev_factor']) * empty_share * governance_cost_factor
         df['time_cost'] = df['time'] * (total_hour_cost / 60)
@@ -236,7 +230,7 @@ for y in range(START_YEAR, END_YEAR + 1):
         KA_costs = df[df['alt'] == 'KAIP'][['distance', 'ln_cost']].rename(columns={'ln_cost': 'ln_cost_KAIP'}).copy()
         df = df.merge(KA_costs, on='distance', how='left')
         df['cost_delta'] = df['ln_cost'] - df['ln_cost_KAIP']
-        df['calibrated_ASC'] = df['ASC'] + df['ASC_DELTA'] + (df['EV_UTILITY'] * df['ev_asc_effect'])
+        df['calibrated_ASC'] = df['ASC'] + df['ASC_DELTA']
         df['possible_distance'] = (df['minlen'] <= df['distance']) & (df['distance'] <= np.minimum(df['maxlen'], df['ev_max_range']))
         df['U'] = df['calibrated_ASC'] + B_DRIVE * df['cost_delta'] + B_OVERCAP * df['cap_constrained']
  
