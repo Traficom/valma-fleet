@@ -24,6 +24,9 @@ def zonedata_multi_year_scaling(d):
         start = gpd.read_file(start_path)
         end = gpd.read_file(end_path)
 
+        start.rename(columns={'zone_id': 'input_zone_id'}, inplace=True)
+        end.rename(columns={'zone_id': 'input_zone_id'}, inplace=True)
+
         if i == 0:
             loc_cols = [
                 'municipality', 'county', 'aggregate_results_subarea',
