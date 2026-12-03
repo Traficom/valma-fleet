@@ -37,6 +37,7 @@
     "FREIGHT_TONNAGE_FOLDER": "path/to/folder",
     "GOVERNANCE_COST_FACTOR": 1.15,
     "PASSENGER_CAR_MAINT_COST_KM": 0.0545,
+    "PHEV_ELECTRIC_SHARE": 0.35,
     "VEHICLE_WEIBULL_PARAMETERS": {
         "car": {"lam": 21.986213, "k": 3.450689, "min_level": 0.20}, 
         "N2": {"lam": 22.281936, "k": 2.378649, "min_level": 0.25},
