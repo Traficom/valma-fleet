@@ -1,7 +1,6 @@
 import pandas as pd
 import numpy as np
 import logging
-import shutil
 from datetime import datetime
 from pathlib import Path
 from functions.common import *
@@ -33,12 +32,18 @@ for vehicle_type, file_path in paths.items():
     logger.info(f'Processing {vehicle_type} data')
     
     if vehicle_type != 'car':
-        shutil.copy(file_path, stored_data_folder / f'{vehicle_type}_fleet.csv')
+        df = pd.read_csv(file_path, sep=';', encoding='iso-8859-2')
+        df['jarnro'] = range(1, len(df) + 1)
+        df.to_csv(
+            stored_data_folder / f'{vehicle_type}_fleet.csv',
+            sep=';',
+            index=False,
+            encoding='iso-8859-2'
+        )
         continue
 
     dtypedict = {
     "SuurSallKokmassa": "Int64",
-    "jarnro": "Int64",
     "dp": "object",
     "entry": "Int64",
     "kovuosi": "Int64",
@@ -62,6 +67,7 @@ for vehicle_type, file_path in paths.items():
         'Cons_E': 'ConsE',
         'Cons_F': 'ConsF'
         }, inplace=True)
+    df['jarnro'] = range(1, len(df) + 1)
 
     df['ConsT'] = df['Cons_Ft'].fillna(df['Cons_Et'].fillna('NEDC'))
     df.drop(columns=['Cons_Ft', 'Cons_Et'], inplace=True)
