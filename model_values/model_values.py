@@ -2,24 +2,30 @@ import pandas as pd
 import numpy as np
 
 def location_model_values():
+    ### LEVEL CORRECTIONS
+    PKS_EV_CORR = 0.5
+    PKS_OLD_CORR = -0.3
+    MIDDLE_OLD_CORR = 0.2
+    RURAL_OLD_CORR = 0.3
+
     location_values = {
         'ASC_DIESEL': -0.927084,
-        'ASC_EV': -2.778516 + 0.3,
+        'ASC_EV': -2.778516,
         'ASC_NEW_M': -1.074867,
         'ASC_NEW_L': -1.542638,
         'ASC_OLD_M': 0.399294,
         'ASC_OLD_L': 1.084257, 
-        'ASC_PHEV': -2.557050 + 0.2,
+        'ASC_PHEV': -2.557050 ,
         'ASC_SIZE_L': -0.155280, 
         'ASC_SIZE_S': -0.863092,
         'B_CHILDREN_LARGE': 0.079491, 
         'B_CHILDREN_SMALL': -0.208760,
-        'B_MIDDLE_DIESEL': 0.281920 - 1.2,
-        'B_MIDDLE_OLD': 0.412832,
-        'B_RURAL_DIESEL': 0.467640 + 1,
-        'B_RURAL_OLD': 0.668197,
-        'B_PKS_EV': 0.307154 + 0.3,
-        'B_PKS_OLD': -0.131452 - 0.2
+        'B_MIDDLE_DIESEL': 0.281920,
+        'B_MIDDLE_OLD': 0.412832 + MIDDLE_OLD_CORR,
+        'B_RURAL_DIESEL': 0.467640,
+        'B_RURAL_OLD': 0.668197 + RURAL_OLD_CORR,
+        'B_PKS_EV': 0.307154 + PKS_EV_CORR,
+        'B_PKS_OLD': -0.131452 + PKS_OLD_CORR
     }
             
     return location_values
