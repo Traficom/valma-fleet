@@ -138,7 +138,7 @@ for g in groups:
         survival = np.exp(-(ages / LAM) ** K)
         weights = 1 - survival
         weights = np.maximum(weights, 1e-12)
-        to_remove = sub.sample(n=abs(removals_needed), weights=weights, replace=False)
+        to_remove = sub.sample(n=abs(removals_needed), weights=weights, replace=False, random_state=42)
 
         removed = to_remove.copy()
         removed['exit'] = y

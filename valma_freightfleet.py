@@ -398,7 +398,7 @@ for y in range(START_YEAR, END_YEAR + 1):
         
                 def _sample_per_age(g):
                     n = min(ages_to_remove.get(g.name, 0), len(g))
-                    return g.sample(n=n, random_state=None)
+                    return g.sample(n=n, random_state=42)
         
                 to_remove = (rem.groupby('age_end_of_year', group_keys=False).apply(_sample_per_age, include_groups=False))
                 to_remove['exit'] = int(y)
