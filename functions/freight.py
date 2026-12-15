@@ -365,7 +365,7 @@ def list_vehicle_additions(df: pd.DataFrame, y: int, S_K: float, S_MID: float, e
 
         age_import_shares = {int(age): float(share) for age, share in age_import_shares.items()}
         non_diesel_shares = {
-            dp: (float(values['2025_start']) + min((y - 2025), 2040) * float(values['annual_change']))
+            dp: (float(values['2025_start']) + min((y - 2025), 15) * float(values['annual_change']))
             for dp, values in non_diesel_shares.items()
         }
 
@@ -439,7 +439,7 @@ def list_other_vehicle_additions(y: int, euro: dict, data: dict, g:str, icev_las
     S_adoption = 1 / (1 + np.exp(-bev_cfg['S_K'] * (y - bev_cfg['S_MIDPOINT'])))
     requested_ev_target = int(np.rint(total_target * S_adoption))
     age_import_shares = {int(age): float(share) for age, share in age_import_shares.items()}
-    non_diesel_shares = {dp: (float(values['2025_start']) + min((y-2025), 2040) * float(values['annual_change']))
+    non_diesel_shares = {dp: (float(values['2025_start']) + min((y-2025), 15) * float(values['annual_change']))
                          for dp, values in non_diesel_shares.items()}
     age_counts = allocate_integer_counts(total=total_target, shares=age_import_shares, remainder_name=0)
     max_icev_cap = 0
